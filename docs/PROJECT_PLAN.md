@@ -60,11 +60,11 @@ Matching checks only whether an ingredient is present. It makes no claim about q
 |---|---|
 | Backend | Python, FastAPI |
 | Frontend | HTMX, Jinja2, Tailwind CSS |
-| Database | PostgreSQL |
+| Database | PostgreSQL, for relational data |
 | ORM and migrations | SQLAlchemy, Alembic |
 | Authentication | Google OpenID Connect (agreed for the MVP) |
-| Background processing | PostgreSQL-backed worker |
-| AI | Sentence Transformers, pgvector (model not selected) |
+| Background processing | Not decided (PostgreSQL-backed worker proposed) |
+| AI | Not decided (Sentence Transformers and pgvector proposed, model not selected) |
 | Containerization | Docker, Docker Compose |
 | Reverse proxy | Caddy |
 | CI/CD | GitHub Actions |
@@ -123,7 +123,7 @@ Each developer builds their features end to end, including tests and monitoring,
 
 **CI:** both developers own the pipeline, maintain it together and review each other's changes. Jagadeshwar starts with linting and application tests, and Tejas starts with the container build and security checks.
 
-**First implementation issues (proposed, awaiting Tejas):** Jagadeshwar leads the app skeleton, database setup and application tests. Tejas leads containers and deployment. Both pair where the work meets.
+**First implementation issues:** Jagadeshwar leads #6, #7 and the application tests. Tejas leads #8 and deployment. Both pair on #9 and wherever the work meets.
 
 Before work on the core features starts, both developers agree on the ingredient IDs, environment variables and health endpoints.
 
@@ -166,9 +166,9 @@ We will maintain architecture decision records, operational runbooks, contributi
 ## 12. Pending decisions
 
 - Final cloud provider and infrastructure budget.
-- Repository visibility and public launch.
+- Public launch of the application.
+- Background jobs, queue technology and vector storage.
 - Sign-in options after the MVP.
-- Who leads the first implementation issues (#6 to #9).
 - AI model selection and hardware feasibility.
 
 ## 13. Expected outcome
