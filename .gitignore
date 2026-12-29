@@ -1,0 +1,45 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Personal scratch files
+.local/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Test and tool output
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+playwright-report/
+test-results/
+
+# Node, for Tailwind CSS
+node_modules/
+
+# Database dumps and uploads
+*.dump
+/backups/
+/uploads/
+
+# Ansible
+*.retry
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
