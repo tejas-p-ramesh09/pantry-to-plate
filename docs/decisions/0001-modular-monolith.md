@@ -4,7 +4,7 @@
 
 ## Context
 
-Two developers are building and running the whole product on a budget of $0-5 a month. Recipe pages should be readable by search engines.
+Two developers are building and running the whole product on a small budget, with a proposed target of $0-5 a month. Recipe pages should be readable by search engines.
 
 ## Decision
 

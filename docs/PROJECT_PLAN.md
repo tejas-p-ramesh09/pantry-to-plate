@@ -65,46 +65,15 @@ The goal is to develop a useful product for real users while demonstrating produ
 
 ## 4. System architecture
 
-The application will follow a modular monolith architecture with a separate background worker.
-
-FastAPI will handle application logic and serve the frontend through Jinja2 and HTMX. PostgreSQL will provide persistent storage, relational data management and eventually vector search.
-
-Docker Compose will manage the application components, with Caddy handling HTTPS and reverse proxying.
-
-The initial infrastructure will target a low-cost cloud VM. Staging and production will have separate databases, credentials and application environments.
+See [System architecture](ARCHITECTURE.md) for the application structure, data storage and hosting approach.
 
 ## 5. DevOps strategy
 
-We will establish the delivery pipeline before implementing substantial application features.
-
-The pipeline will include:
-
-- Issue-driven development and short-lived feature branches.
-- Mandatory peer reviews and automated quality gates.
-- Automated testing and security scanning.
-- Immutable container images.
-- Staging validation and production promotion.
-- Automated application rollback.
-- Backward-compatible database migrations.
-- Infrastructure configuration through Ansible.
-- Monitoring, alerting and structured logging.
-- Automated off-site backups and verified restoration.
-- Feature flags and controlled releases.
-- Software supply chain security.
-
-We will build each release artifact once and promote the same verified image to production.
+See [DevOps strategy](DEVOPS.md) for the delivery pipeline, infrastructure automation, monitoring and backups.
 
 ## 6. AI engineering strategy
 
-The application will remain functional without AI.
-
-We will first implement a deterministic recipe matching baseline and then evaluate whether semantic embeddings improve recommendation quality.
-
-AI development will include local embedding inference, model benchmarking, hybrid ranking, versioned embeddings, golden evaluation datasets, regression testing and deterministic fallback.
-
-Evaluation metrics will include Precision@5, Recall@5, NDCG@5, ingredient normalization accuracy, false-match rate, inference latency and memory consumption.
-
-Optional LLM-based recipe import will be restricted, usage-capped and subject to human review.
+See [AI engineering strategy](AI_STRATEGY.md) for the rule-based baseline, evaluation and safeguards.
 
 ## 7. Development roadmap
 
@@ -190,7 +159,6 @@ We will maintain architecture decision records, operational runbooks, contributi
 ## 12. Pending decisions
 
 - Final cloud provider and infrastructure budget.
-- MIT versus AGPL license. MIT is proposed; see [LICENSE](../LICENSE).
 - Repository visibility and public launch.
 - Final authentication approach.
 - Individual ownership.

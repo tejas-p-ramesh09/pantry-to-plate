@@ -10,7 +10,10 @@ The project is in **Phase 0: planning and repository foundation**. There is no a
 
 ## Documentation
 
-- [Project plan](docs/PLAN.md): scope, stack, roadmap and success criteria
+- [Project plan](docs/PROJECT_PLAN.md): scope, stack, roadmap and success criteria
+- [System architecture](docs/ARCHITECTURE.md): application structure, data and hosting
+- [DevOps strategy](docs/DEVOPS.md): pipeline, infrastructure, monitoring and backups
+- [AI engineering strategy](docs/AI_STRATEGY.md): matching baseline, evaluation and safeguards
 - [Decision records](docs/decisions/README.md): technical choices and open questions
 - [Contributing](CONTRIBUTING.md): how we work
 - [Security policy](SECURITY.md): how to report a vulnerability

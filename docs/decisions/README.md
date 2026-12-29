@@ -13,11 +13,13 @@ Each record captures one technical choice: the context, the decision and what it
 
 ## Still open
 
-These have no record yet because we haven't chosen an option.
+These are not settled, even where the plan or a record proposes an option.
 
 | Question | What we need to decide it |
 |---|---|
 | Cloud provider and budget | Current free-tier limits, and memory measured on a real VM |
 | Repository visibility | Public is proposed; needs both developers to agree |
-| Ownership split | Discussion of [section 8 of the plan](../PLAN.md#8-proposed-responsibilities) |
+| Ownership split | Discussion of [section 8 of the plan](../PROJECT_PLAN.md#8-proposed-responsibilities) |
+| Authentication | Agreement on [record 0003](0003-google-sign-in.md), Google sign-in |
 | AI model | Benchmarks against the rule-based baseline |
+| Success targets | Feasibility checks and real measurements; see [section 9 of the plan](../PROJECT_PLAN.md#9-proposed-success-criteria) |

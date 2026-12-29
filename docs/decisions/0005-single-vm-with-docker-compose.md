@@ -4,7 +4,7 @@
 
 ## Context
 
-The budget is $0-5 a month and we expect tens of users at launch. Free tiers change, and some have limited capacity.
+The proposed budget target is $0-5 a month, which is still open, and we expect tens of users at launch. Free tiers change, and some have limited capacity.
 
 ## Decision
 
