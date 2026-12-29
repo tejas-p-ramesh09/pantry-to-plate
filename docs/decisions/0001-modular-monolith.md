@@ -1,6 +1,6 @@
 # 0001: Modular monolith with FastAPI and HTMX
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 
@@ -8,7 +8,7 @@ Two developers are building and running the whole product on a small budget, wit
 
 ## Decision
 
-Build one FastAPI application, split into modules by domain (recipes, ingredients, pantry, accounts). Render pages on the server with Jinja2 and use HTMX for interactive parts. Background work runs in a separate worker process from the same codebase and image.
+Build one FastAPI application, split into modules by domain (recipes, ingredients, pantry, accounts). Render pages on the server with Jinja2 and use HTMX for interactive parts. When a feature needs background work, it runs in a separate worker process from the same codebase and image.
 
 ## Consequences
 

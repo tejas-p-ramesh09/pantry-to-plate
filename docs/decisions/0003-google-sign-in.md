@@ -1,6 +1,6 @@
 # 0003: Sign in with Google
 
-**Status:** Proposed
+**Status:** Proposed. Google-only sign-in is agreed for the MVP.
 
 ## Context
 

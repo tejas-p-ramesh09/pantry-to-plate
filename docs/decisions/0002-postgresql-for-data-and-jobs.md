@@ -1,6 +1,6 @@
 # 0002: PostgreSQL for data, jobs and vectors
 
-**Status:** Proposed
+**Status:** Accepted
 
 ## Context
 
@@ -8,7 +8,7 @@ We need relational data now, background jobs in Release 2 and vector search in R
 
 ## Decision
 
-Use PostgreSQL for all three. The worker reads a jobs table, and pgvector is added when the AI work starts. Schema changes go through Alembic migrations.
+Use PostgreSQL for all three. Start with relational data only. Add the jobs table and its worker, and later pgvector, when a feature needs them. Schema changes go through Alembic migrations.
 
 ## Consequences
 
