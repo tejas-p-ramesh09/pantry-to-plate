@@ -38,5 +38,25 @@ Production with monitoring totals 3,072 MiB. Concurrent staging brings that to 4
 1. Confirm the home region has A1 capacity and check the cost estimate including public IP, outbound traffic, retained snapshots and encrypted off-site backups. Set billing alerts if using a paid account. Alerts cannot cap spend.
 2. Check every image for linux/arm64 support and test the locked Python dependencies, PostgreSQL extensions and candidate inference runtime on native Arm. An amd64 host may simplify binary compatibility but needs a separate price check. Compare request latency and embedding throughput on the same workload.
 3. Once a test deployment is authorized, record host MemAvailable, swap, CPU, container peaks and p95 latency during idle, representative traffic, staging deployment and a backup. Repeat with one model loaded. Record image digests, data volume and concurrency in #4. Proposed pass criteria include 25% available memory at peak, no OOM kills and no sustained swapping.
-4. OCI can reclaim idle instances after a seven-day assessment. A single host outage affects both environments. Keep separate credentials and volumes, limit staging resources and test a restore from independent storage. Confirm recovery is practical even if replacement capacity is unavailable.
-5. If capacity, compatibility or cost fails, keep development local, benchmark without staging and AI, then price a larger x86-64 alternative together. Record the agreed region, processor, measured results and monthly estimate before accepting this ADR.
+4. Rehearse the recovery procedure below and record measured downtime, backup age, peak memory and monthly cost in #4. Both developers should agree on the provider, processor and spending limit before accepting this ADR.
+
+## Reclamation risk and recovery
+
+[Oracle’s idle policy](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm) allows reclamation when all three A1 metrics fall below 20% over seven days: 95th-percentile CPU utilization, network utilization and memory utilization. Low-traffic deployments can qualify even while healthy. Monitor these metrics, provider notices and external availability. Alerts cannot prevent reclamation. Avoid synthetic load. If interruption is unacceptable, evaluate paid hosting before launch.
+
+**Before launch.** Propose encrypted PostgreSQL logical backups and any persistent uploads every 12 hours to independent storage. Retain seven days of versions, keep recovery keys outside the VM and restrict deletion separately from uploads. Alert on missed backups. Keep Ansible, Compose and the release manifest recoverable outside OCI, with secrets supplied separately. Rehearse on an empty host using synthetic data against proposed targets of at most 24 hours of data loss and two hours to restore service.
+
+**If the VM disappears or A1 capacity runs out:**
+
+1. Confirm the outage externally, stop writes and isolate the old host before resuming service elsewhere. Check the latest verified backup and record its age. For an initial deployment with no data, skip the restore.
+2. Try eligible home-region capacity. If unavailable, use the fallback only with prior spending approval. Otherwise keep development local, report downtime and retry capacity. Without an approved alternative, the recovery target may be missed.
+3. Recreate the host with Ansible and Compose. Restore credentials from independent storage. For Arm64 to x86-64, use a pretested amd64 image from the same release, verify its digest and match PostgreSQL major version and extensions. Restore the logical backup and uploads after checking integrity.
+4. Verify schema revision, record counts, sign-in, pantry isolation, readiness and TLS before switching DNS. Confirm only one database accepts writes, monitor errors and resume backups. Record actual recovery time and data loss.
+
+## Proposed paid fallback
+
+Choose a [DigitalOcean Basic Droplet](https://www.digitalocean.com/pricing/droplets) with regular x86-64 CPU for a recovery drill if approved. The $48/month tier provides 4 vCPUs, 8 GiB RAM, 160 GiB SSD and 5,000 GiB transfer. It explicitly meets the 8 GiB estimate. Keep staging and inference off during recovery until measured.
+
+For example, 20 GB-month of encrypted backups in [Cloudflare R2 Standard](https://developers.cloudflare.com/r2/pricing/) costs $0.15 assuming the 10 GB-month free allowance is unused and requests stay within free limits. Estimated monthly totals are **$0.15 on eligible OCI** or **$48.15 on DigitalOcean** before taxes, domain fees, overages and optional services. Actual retention size needs measurement. The fallback exceeds the proposed $5 ceiling by $43.15 per month. Neither a paid standby nor automatic spending is proposed.
+
+[AWS Lightsail](https://aws.amazon.com/lightsail/pricing/) lists a $44/month dual-stack Linux bundle with 2 vCPUs, 8 GB RAM, 160 GB SSD and 5 TB transfer in US regions. Verify usable memory against the GiB target. [Hetzner CX33](https://www.hetzner.com/cloud/cost-optimized/) offers 4 x86 vCPUs, 8 GB RAM and 80 GB NVMe, but a current regional quote and availability could not be confirmed. Recheck inventory and pricing before any purchase.
