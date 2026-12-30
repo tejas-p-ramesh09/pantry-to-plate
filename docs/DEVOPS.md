@@ -2,7 +2,7 @@
 
 **Status:** Proposed, pending team approval
 
-This is part of the [project plan](PROJECT_PLAN.md). The cloud provider, budget and ownership split are still open. Availability and recovery figures are targets, not results. See the [open decisions](decisions/README.md#still-open).
+This is part of the [project plan](PROJECT_PLAN.md). The cloud provider and budget are still open. Both developers own the CI pipeline. Availability and recovery figures are targets, not results. See the [open decisions](decisions/README.md#still-open).
 
 We will establish the delivery pipeline before implementing substantial application features.
 

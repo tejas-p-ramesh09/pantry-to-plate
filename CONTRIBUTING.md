@@ -6,12 +6,13 @@ The project is still being planned, so please open an issue before you start on 
 
 1. Start from a GitHub issue that has acceptance criteria. Open one if it doesn't exist.
 2. Create a short-lived branch from `main`, named `<type>/<short-description>`, such as `feat/recipe-form` or `docs/restore-runbook`.
-3. Keep the change to one issue. Include tests with any behavior change.
-4. Open a pull request, link the issue and fill in the template.
-5. Get an approval from the other developer.
-6. Merge once checks pass, then delete the branch. Once deployments exist, confirm that the change works after it is deployed.
+3. Keep the pull request small and limited to one issue. Include tests with any behavior change.
+4. Comment on the issue before you change files that others may be editing, such as migrations.
+5. Update the branch from `main`, then open a pull request, link the issue and fill in the template.
+6. Get an approval from the other developer.
+7. Merge once checks pass, then delete the branch. Once deployments exist, confirm that the change works after it is deployed.
 
-Don't push directly to `main`.
+`main` requires a pull request and one approval, including for admins. Don't force-push to a branch that someone else is using.
 
 ## Commit messages
 

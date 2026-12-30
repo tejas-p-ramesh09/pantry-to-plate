@@ -1,9 +1,9 @@
 # Pantry to Plate: project plan
 
 **Team:** Tejas Pavular Ramesh and Jagadeshwar Muthukumaran
-**Status:** Proposed, pending team approval
+**Status:** Partly agreed
 
-Nothing in this plan is final until both developers approve it. Technical choices are recorded in [decisions](decisions/README.md), which also lists what is still open.
+The curated launch, feature and CI ownership, Google-only sign-in for the MVP and the way of working were agreed in [issue #2](https://github.com/tejas-p-ramesh09/pantry-to-plate/issues/2). Decision records 0001 and 0002 are accepted. Everything else is still proposed, including the rest of the technology stack and the numerical targets. Technical choices are recorded in [decisions](decisions/README.md), which also lists what is still open.
 
 ## 1. Project vision
 
@@ -16,16 +16,28 @@ The goal is to develop a useful product for real users while demonstrating produ
 **Release 1: Core MVP**
 
 - User authentication
-- Recipe creation, editing and discovery
-- Canonical ingredient management
+- Curated recipes, added by the maintainers
+- Recipe list and title search
+- Canonical ingredients, managed by the maintainers
 - Personal pantry management
 - Deterministic recipe matching
 - Missing ingredient identification
-- Public recipe pages
-- Basic content moderation
+- Public recipe pages, open to visitors who aren't signed in
+
+Release 1 launches with original or openly licensed recipes. Visitors can't submit recipes until moderation is ready.
+
+Proposed demo for Release 1:
+
+- A visitor finds and opens a published recipe without signing in.
+- A signed-in user adds and removes pantry ingredients, and the changes are still there in the next session. Another account can't see or edit that pantry.
+- With eggs and rice in the pantry, an eggs-and-rice recipe ranks above one that also needs peas. The second recipe lists only peas as missing.
+
+Matching checks only whether an ingredient is present. It makes no claim about quantities, substitutions or dietary safety.
 
 **Release 2: Product expansion**
 
+- Basic content moderation
+- Public recipe creation and editing, once moderation is ready
 - Recipe photos
 - Ratings and comments
 - Shopping lists
@@ -48,11 +60,11 @@ The goal is to develop a useful product for real users while demonstrating produ
 |---|---|
 | Backend | Python, FastAPI |
 | Frontend | HTMX, Jinja2, Tailwind CSS |
-| Database | PostgreSQL |
+| Database | PostgreSQL, for relational data |
 | ORM and migrations | SQLAlchemy, Alembic |
-| Authentication | Google OpenID Connect (proposed) |
-| Background processing | PostgreSQL-backed worker |
-| AI | Sentence Transformers, pgvector (model not selected) |
+| Authentication | Google OpenID Connect (agreed for the MVP) |
+| Background processing | Not decided (PostgreSQL-backed worker proposed) |
+| AI | Not decided (Sentence Transformers and pgvector proposed, model not selected) |
 | Containerization | Docker, Docker Compose |
 | Reverse proxy | Caddy |
 | CI/CD | GitHub Actions |
@@ -96,29 +108,24 @@ Progress will be determined by implementation quality, testing, technical feasib
 
 Both developers intend to dedicate significant time and effort to the project.
 
-## 8. Proposed responsibilities
+## 8. Responsibilities
 
-The ownership split is open for discussion.
+Each developer builds their features end to end, including tests and monitoring, so both get backend, DevOps and AI experience. The other developer reviews.
 
-**Tejas, primary ownership (proposed)**
+| Stage | Jagadeshwar | Tejas |
+|---|---|---|
+| Base | App skeleton, database setup | Containers, server setup, deployment |
+| Core features | Recipes, search, canonical ingredients | Sign-in, private pantry |
+| Matching | Matching and ranking logic | Results page, missing-ingredients view, test cases |
+| Launch readiness | Dashboards, alerts, load testing | Backups, restore drill, rollback |
+| Public authoring | Recipe creation and editing | Moderation |
+| AI | Semantic search and ranking | AI deployment and evaluation |
 
-- Infrastructure and release engineering
-- CI/CD and deployment automation
-- Database migration compatibility
-- Backup and disaster recovery
-- Authentication and pantry management
-- AI deployment and evaluation gates
+**CI:** both developers own the pipeline, maintain it together and review each other's changes. Jagadeshwar starts with linting and application tests, and Tejas starts with the container build and security checks.
 
-**Jagadeshwar, primary ownership (proposed)**
+**First implementation issues:** Jagadeshwar leads #6, #7 and the application tests. Tejas leads #8 and deployment. Both pair on #9 and wherever the work meets.
 
-- Application architecture and database modelling
-- Recipe and ingredient management
-- Background job processing
-- Observability and performance engineering
-- Semantic retrieval and hybrid ranking
-- AI model benchmarking
-
-Both developers will contribute to frontend development, testing, security, documentation, architecture decisions and peer reviews.
+Before work on the core features starts, both developers agree on the ingredient IDs, environment variables and health endpoints.
 
 ## 9. Proposed success criteria
 
@@ -159,9 +166,9 @@ We will maintain architecture decision records, operational runbooks, contributi
 ## 12. Pending decisions
 
 - Final cloud provider and infrastructure budget.
-- Repository visibility and public launch.
-- Final authentication approach.
-- Individual ownership.
+- Public launch of the application.
+- Background jobs, queue technology and vector storage.
+- Sign-in options after the MVP.
 - AI model selection and hardware feasibility.
 
 ## 13. Expected outcome
