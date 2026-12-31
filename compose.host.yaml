@@ -1,0 +1,12 @@
+# Opt in explicitly for host-side development and tests.
+services:
+  db:
+    networks:
+      - database
+      - host_access
+    ports:
+      - "127.0.0.1:5433:5432"
+
+networks:
+  host_access:
+    internal: false
