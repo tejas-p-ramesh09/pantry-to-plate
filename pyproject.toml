@@ -1,0 +1,33 @@
+[project]
+name = "pantry-to-plate"
+version = "0.1.0"
+description = "Recipe discovery and pantry management"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+    "fastapi>=0.170.8",
+    "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11,<0.12"]
+build-backend = "uv_build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers --strict-config"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]
+
+[dependency-groups]
+dev = [
+    "httpx2>=2.18.4",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
