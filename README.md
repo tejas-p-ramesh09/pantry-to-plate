@@ -6,7 +6,28 @@ Tell it what is in your kitchen, and it shows which recipes you can cook and whi
 
 ## Status
 
-The project is in **Phase 0: planning and repository foundation**. There is no application to run yet. The features above are planned, not built.
+The project is starting **Phase 1: walking skeleton**. The app has a health endpoint and nothing else yet. The features above are planned, not built.
+
+## Run it locally
+
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run these from the repository root on Windows, macOS or Linux. uv downloads the right Python version if you don't have it.
+
+```sh
+uv sync
+uv run uvicorn pantry_to_plate.main:app --reload
+```
+
+Open <http://127.0.0.1:8000/health>. It should show `{"status":"ok"}`.
+
+The defaults work without any configuration. To change a setting, copy `.env.example` to `.env` and edit it.
+
+Run the checks before you open a pull request:
+
+```sh
+uv run ruff check
+uv run ruff format --check
+uv run pytest
+```
 
 ## Documentation
 
