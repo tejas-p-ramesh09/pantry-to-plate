@@ -1,0 +1,6 @@
+# Only package inputs belong in the API build context.
+**
+!pyproject.toml
+!uv.lock
+!LICENSE
+!src/pantry_to_plate/**/*.py
