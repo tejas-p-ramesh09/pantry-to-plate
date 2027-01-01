@@ -4,11 +4,19 @@ umask 077
 
 cd "$(dirname "$0")/.."
 project=$(openssl rand -hex 12)
-workdir=$(mktemp -d /tmp/pantry-db.XXXXXXXX)
-export PANTRY_DB_PASSWORD_FILE="$workdir/password"
 
 unset PANTRY_APP_PASSWORD PANTRY_MIGRATION_PASSWORD
 unset PANTRY_DATABASE_URL PANTRY_MIGRATION_DATABASE_URL
+export PANTRY_DB_HOST_PORT="${PANTRY_DB_HOST_PORT:-5433}"
+case "$PANTRY_DB_HOST_PORT" in
+    *[!0-9]*|0*|??????*) echo "Invalid host port" >&2; exit 1 ;;
+esac
+if [ "$PANTRY_DB_HOST_PORT" -gt 65535 ]; then
+    echo "Invalid host port" >&2
+    exit 1
+fi
+workdir=$(mktemp -d /tmp/pantry-db.XXXXXXXX)
+export PANTRY_DB_PASSWORD_FILE="$workdir/password"
 host=false
 compose() {
     if "$host"; then
@@ -29,8 +37,8 @@ openssl rand -hex 32 > "$PANTRY_DB_PASSWORD_FILE"
 cat > "$workdir/.env" <<EOF
 PANTRY_APP_PASSWORD=$(openssl rand -hex 32)
 PANTRY_MIGRATION_PASSWORD=$(openssl rand -hex 32)
-PANTRY_DATABASE_URL=postgresql://pantry_app:\${PANTRY_APP_PASSWORD}@127.0.0.1:5433/pantry
-PANTRY_MIGRATION_DATABASE_URL=postgresql://pantry_migrator:\${PANTRY_MIGRATION_PASSWORD}@127.0.0.1:5433/pantry
+PANTRY_DATABASE_URL=postgresql://pantry_app:\${PANTRY_APP_PASSWORD}@127.0.0.1:${PANTRY_DB_HOST_PORT}/pantry
+PANTRY_MIGRATION_DATABASE_URL=postgresql://pantry_migrator:\${PANTRY_MIGRATION_PASSWORD}@127.0.0.1:${PANTRY_DB_HOST_PORT}/pantry
 EOF
 
 sql() {
@@ -63,9 +71,24 @@ echo "Recreated database is healthy, isolated and retained the test row."
 role_sql() {
     compose exec -T db sh -ec '
         export PGPASSWORD="$(cat "/run/secrets/$1_password")"
-        exec psql -X -h 127.0.0.1 -U "$2" -d pantry -v ON_ERROR_STOP=1 -Atc "$3"
+        exec psql -X -w -h db -U "$2" -d pantry -v ON_ERROR_STOP=1 -Atc "$3"
     ' sh "$@"
 }
+
+# Swap the two secrets to prove password authentication is enforced.
+expect_rejection() {
+    if error=$(role_sql "$1" "$2" 'SELECT 1' 2>&1); then
+        echo "Wrong password accepted for $2" >&2
+        exit 1
+    fi
+    case "$error" in
+        *"password authentication failed for user"*) ;;
+        *) echo "Unexpected login failure for $2" >&2; exit 1 ;;
+    esac
+}
+expect_rejection app pantry_migrator
+expect_rejection migration pantry_app
+echo "Both roles rejected incorrect passwords."
 
 role_sql migration pantry_migrator 'CREATE TABLE role_probe (id serial PRIMARY KEY, value text)'
 role_sql app pantry_app "INSERT INTO role_probe(value) VALUES ('test');
@@ -83,14 +106,14 @@ echo "Role permissions and repeat provisioning passed."
 if [ "${1:-}" = --host ]; then
     host=true
     compose up -d --wait --wait-timeout 90 db
-    test "$(compose port db 5432)" = 127.0.0.1:5433
+    test "$(compose port db 5432)" = "127.0.0.1:$PANTRY_DB_HOST_PORT"
     test "$(docker network inspect -f '{{.Internal}}' "pantry-test-${project}_host_access")" = false
     # Only connect after Docker has successfully claimed the loopback port.
     . "$workdir/.env"
     host_query() {
         # Keep URLs containing passwords out of process arguments.
         PGPASSWORD="$PANTRY_APP_PASSWORD" PGCONNECT_TIMEOUT=4 \
-            psql -X -w -qAt -v ON_ERROR_STOP=1 -h 127.0.0.1 -p 5433 -U pantry_app -d pantry <<EOF
+            psql -X -w -qAt -v ON_ERROR_STOP=1 -h 127.0.0.1 -p "$PANTRY_DB_HOST_PORT" -U pantry_app -d pantry <<EOF
 \connect $1
 $2;
 EOF
